@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Heart, Sparkles, Award } from 'lucide-react';
+import { Heart, Sparkles, Award, MapPin, Palette, BookOpen } from 'lucide-react';
 
 const AboutSection = () => {
   const sectionRef = useRef(null);
@@ -20,7 +20,7 @@ const AboutSection = () => {
             transition={{ duration: 0.8 }}
           >
             <span className="font-manrope text-sm text-[#D4AF37] uppercase tracking-widest mb-4 block">
-              About the Artist
+              About Us
             </span>
 
             <h2 className="font-cinzel text-section-title text-gold-gradient mb-6">
@@ -83,38 +83,79 @@ const AboutSection = () => {
             </div>
           </motion.div>
 
-          {/* Right Image/Visual */}
+          {/* Right Visual - Decorative Element instead of placeholder image */}
           <motion.div
-            className="relative"
+            className="relative flex items-center justify-center"
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <div className="relative aspect-[4/5] rounded-lg overflow-hidden">
-              {/* Main Image */}
-              <img
-                src="https://images.unsplash.com/photo-1619107187499-adbfd254e9ee?w=800&auto=format&fit=crop&q=80"
-                alt="Artist at work"
-                className="w-full h-full object-cover"
+            <div className="relative">
+              {/* Decorative rings */}
+              <motion.div 
+                className="absolute inset-0 rounded-full border border-[#D4AF37]/20"
+                style={{ transform: 'scale(1.3)' }}
+                animate={{ rotate: 360 }}
+                transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+              />
+              <motion.div 
+                className="absolute inset-0 rounded-full border border-[#D4AF37]/10"
+                style={{ transform: 'scale(1.5)' }}
+                animate={{ rotate: -360 }}
+                transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
               />
 
-              {/* Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+              {/* Main decorative card */}
+              <div className="glass rounded-2xl w-72 h-96 md:w-80 md:h-[420px] flex flex-col items-center justify-center text-center p-8 relative overflow-hidden">
+                {/* Glow effect */}
+                <div className="absolute inset-0 bg-gradient-to-b from-[#D4AF37]/5 via-transparent to-[#D4AF37]/5" />
+                
+                {/* Content */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                  transition={{ delay: 0.5 }}
+                  className="relative z-10"
+                >
+                  {/* Arabic Calligraphy */}
+                  <p className="font-amiri text-4xl md:text-5xl text-[#D4AF37] mb-6">
+                    بِسْمِ اللَّهِ
+                  </p>
+                  
+                  {/* Brand Name */}
+                  <p className="font-cinzel text-xl text-white mb-2">
+                    Ethereal Calligraphy
+                  </p>
+                  <p className="font-manrope text-sm text-[#D4AF37]/70 mb-4">
+                    Art Create Valley
+                  </p>
+                  
+                  {/* Location */}
+                  <div className="flex items-center justify-center gap-2 text-gray-400">
+                    <MapPin size={14} />
+                    <span className="font-manrope text-sm">Hyderabad</span>
+                  </div>
 
-              {/* Frame */}
-              <div className="absolute inset-4 border border-[#D4AF37]/30 rounded pointer-events-none" />
+                  {/* Stats */}
+                  <div className="mt-8 pt-6 border-t border-[#D4AF37]/20 grid grid-cols-2 gap-4">
+                    <div className="text-center">
+                      <div className="flex items-center justify-center gap-1 mb-1">
+                        <Palette size={14} className="text-[#D4AF37]" />
+                      </div>
+                      <span className="font-cinzel text-2xl text-[#D4AF37] block">50+</span>
+                      <span className="font-manrope text-xs text-gray-500">Artworks</span>
+                    </div>
+                    <div className="text-center">
+                      <div className="flex items-center justify-center gap-1 mb-1">
+                        <BookOpen size={14} className="text-[#D4AF37]" />
+                      </div>
+                      <span className="font-cinzel text-2xl text-[#D4AF37] block">100+</span>
+                      <span className="font-manrope text-xs text-gray-500">Happy Clients</span>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
             </div>
-
-            {/* Floating Card */}
-            <motion.div
-              className="absolute -bottom-8 -left-8 glass rounded-lg p-6 max-w-[200px]"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={isInView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ delay: 0.6 }}
-            >
-              <span className="font-cinzel text-3xl text-[#D4AF37] block mb-1">50+</span>
-              <span className="font-manrope text-sm text-gray-400">Unique Artworks Created</span>
-            </motion.div>
           </motion.div>
         </div>
       </div>

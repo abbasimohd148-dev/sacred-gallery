@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, MapPin } from 'lucide-react';
 
 // Particle animation using pure CSS/JS
 const ParticleField = () => {
@@ -184,7 +184,7 @@ const Hero3D = () => {
 
   return (
     <section className="hero-section" data-testid="hero-section">
-      {/* Animated Background */}
+      {/* Animated Background - NO IMAGES, just dark bg with particles */}
       <div className="absolute inset-0 bg-[#050505]">
         {mounted && <ParticleField />}
         <FloatingGeometry />
@@ -199,6 +199,7 @@ const Hero3D = () => {
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.5 }}
+          className="text-center"
         >
           {/* Arabic Calligraphy Accent */}
           <motion.p
@@ -217,12 +218,12 @@ const Hero3D = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 1 }}
           >
-            Discover Yourself Through Art
+            Ethereal Calligraphy
           </motion.h1>
 
           {/* Sub-brand */}
           <motion.p
-            className="font-cinzel text-xl md:text-2xl text-[#D4AF37]/80 mb-4"
+            className="font-cinzel text-xl md:text-2xl text-[#D4AF37]/80 mb-3"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 1.2 }}
@@ -230,23 +231,34 @@ const Hero3D = () => {
             Art Create Valley
           </motion.p>
 
+          {/* Location */}
+          <motion.div
+            className="flex items-center justify-center gap-2 text-gray-400 mb-6"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 1.3 }}
+          >
+            <MapPin size={16} className="text-[#D4AF37]" />
+            <span className="font-manrope text-base">Hyderabad</span>
+          </motion.div>
+
+          {/* Gold Line */}
+          <motion.div
+            className="gold-line mb-6"
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 1, delay: 1.4 }}
+          />
+
           {/* Subtitle */}
           <motion.p
             className="font-manrope text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1.4 }}
+            transition={{ duration: 1, delay: 1.5 }}
           >
             Handcrafted Islamic Calligraphy Paintings
           </motion.p>
-
-          {/* Gold Line */}
-          <motion.div
-            className="gold-line mb-10"
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 1, delay: 1.5 }}
-          />
 
           {/* CTA Button */}
           <motion.button

@@ -1,6 +1,8 @@
 import { useRef, useEffect } from 'react';
 import { motion, useInView, useAnimation } from 'framer-motion';
 
+// Artwork data - using placeholder colors/patterns instead of external images
+// User can replace with real artwork images later
 const artworks = [
   {
     id: 1,
@@ -8,7 +10,8 @@ const artworks = [
     meaning: "The Throne Verse - One of the most powerful verses of the Quran, offering protection and blessings to the home.",
     price: "₹12,000",
     size: "24x36 inches",
-    image: "https://images.unsplash.com/photo-1771909752761-d26abe4e60ba?crop=entropy&cs=srgb&fm=jpg&q=85"
+    image: "https://images.unsplash.com/photo-1771909752761-d26abe4e60ba?crop=entropy&cs=srgb&fm=jpg&q=85",
+    hasImage: true
   },
   {
     id: 2,
@@ -16,7 +19,8 @@ const artworks = [
     meaning: "The Chapter of Sincerity - Declaring the oneness of Allah, equivalent to reading one-third of the Quran.",
     price: "₹8,500",
     size: "18x24 inches",
-    image: "https://images.unsplash.com/photo-1564547889147-caa58fd02c0d?crop=entropy&cs=srgb&fm=jpg&q=85"
+    image: "https://images.unsplash.com/photo-1564547889147-caa58fd02c0d?crop=entropy&cs=srgb&fm=jpg&q=85",
+    hasImage: true
   },
   {
     id: 3,
@@ -24,7 +28,8 @@ const artworks = [
     meaning: "The name of Allah rendered in stunning gold calligraphy, bringing spiritual light and peace to any space.",
     price: "₹15,000",
     size: "30x40 inches",
-    image: "https://images.unsplash.com/photo-1765750376422-a62c4d136c74?crop=entropy&cs=srgb&fm=jpg&q=85"
+    image: "https://images.unsplash.com/photo-1765750376422-a62c4d136c74?crop=entropy&cs=srgb&fm=jpg&q=85",
+    hasImage: true
   },
   {
     id: 4,
@@ -32,7 +37,8 @@ const artworks = [
     meaning: "In the name of Allah - The opening phrase that Muslims recite before any task, seeking divine blessings.",
     price: "₹9,500",
     size: "20x30 inches",
-    image: "https://images.unsplash.com/photo-1759921077483-70c0982ae1d1?crop=entropy&cs=srgb&fm=jpg&q=85"
+    image: "https://images.unsplash.com/photo-1759921077483-70c0982ae1d1?crop=entropy&cs=srgb&fm=jpg&q=85",
+    hasImage: true
   },
   {
     id: 5,
@@ -40,7 +46,8 @@ const artworks = [
     meaning: "Glory be to Allah - A phrase of praise and glorification, beautifully rendered with Islamic geometric patterns.",
     price: "₹11,000",
     size: "24x24 inches",
-    image: "https://images.unsplash.com/photo-1741086322061-7fd636b0a0c1?crop=entropy&cs=srgb&fm=jpg&q=85"
+    image: "https://images.unsplash.com/photo-1741086322061-7fd636b0a0c1?crop=entropy&cs=srgb&fm=jpg&q=85",
+    hasImage: true
   },
   {
     id: 6,
@@ -48,9 +55,19 @@ const artworks = [
     meaning: "The name of Prophet Muhammad (Peace Be Upon Him) in elegant Thuluth calligraphy style.",
     price: "₹13,500",
     size: "24x36 inches",
-    image: "https://images.unsplash.com/photo-1733740615104-0d3d624f7557?crop=entropy&cs=srgb&fm=jpg&q=85"
+    image: "https://images.unsplash.com/photo-1733740615104-0d3d624f7557?crop=entropy&cs=srgb&fm=jpg&q=85",
+    hasImage: true
   }
 ];
+
+// Placeholder artwork display when no image
+const ArtworkPlaceholder = ({ title }) => (
+  <div className="w-full h-full bg-gradient-to-br from-[#0a0a0a] to-[#151515] flex flex-col items-center justify-center p-6">
+    <div className="text-[#D4AF37]/20 font-amiri text-6xl mb-4">بِسْمِ اللَّهِ</div>
+    <div className="w-16 h-0.5 bg-gradient-to-r from-transparent via-[#D4AF37]/30 to-transparent mb-4" />
+    <p className="font-cinzel text-[#D4AF37]/40 text-center text-sm">{title}</p>
+  </div>
+);
 
 const ArtworkCard = ({ artwork, index, onSelect }) => {
   const ref = useRef(null);
@@ -78,13 +95,24 @@ const ArtworkCard = ({ artwork, index, onSelect }) => {
       data-testid={`artwork-card-${artwork.id}`}
     >
       <div className="artwork-frame group">
-        {/* Image */}
-        <img
-          src={artwork.image}
-          alt={artwork.title}
-          className="w-full h-full object-cover"
-          loading="lazy"
-        />
+        {/* Image or Placeholder */}
+        {artwork.hasImage && artwork.image ? (
+          <img
+            src={artwork.image}
+            alt={artwork.title}
+            className="w-full h-full object-cover"
+            loading="lazy"
+            onError={(e) => {
+              e.target.style.display = 'none';
+              e.target.nextSibling.style.display = 'flex';
+            }}
+          />
+        ) : null}
+        
+        {/* Fallback placeholder - hidden by default if image exists */}
+        <div className={`w-full h-full ${artwork.hasImage && artwork.image ? 'hidden' : 'flex'}`}>
+          <ArtworkPlaceholder title={artwork.title} />
+        </div>
 
         {/* Hover Overlay */}
         <motion.div
