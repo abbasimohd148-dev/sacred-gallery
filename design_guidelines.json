@@ -1,0 +1,136 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "Sacred Strokes Hyderabad",
+      "tone": "Spiritual, Timeless, Luxurious, Immersive",
+      "persona": "The Modern Mystic",
+      "theme_mode": "dark"
+    },
+    "typography": {
+      "heading": {
+        "font_family": "Cinzel, Playfair Display, serif",
+        "description": "Timeless, elegant, gold-dipped serifs for titles.",
+        "weights": ["400", "700"]
+      },
+      "body": {
+        "font_family": "Manrope, sans-serif",
+        "description": "Clean, legible, modern sans-serif for reading.",
+        "weights": ["300", "400", "600"]
+      },
+      "accent": {
+        "font_family": "Amiri, serif",
+        "description": "Traditional Arabic calligraphy font for Bismillah/Ayats.",
+        "weights": ["400"]
+      }
+    },
+    "colors": {
+      "primary": {
+        "background": "#050505",
+        "foreground": "#F5F5F7"
+      },
+      "accent": {
+        "gold_main": "#D4AF37",
+        "gold_light": "#F4C430",
+        "gold_dark": "#AA8C2C"
+      },
+      "utility": {
+        "glass_bg": "rgba(10, 10, 10, 0.7)",
+        "glass_border": "rgba(212, 175, 55, 0.2)",
+        "overlay": "linear-gradient(to bottom, transparent, #050505)"
+      }
+    },
+    "visual_enhancers": {
+      "texture": "Noise overlay (opacity 0.05) on all black backgrounds to prevent banding.",
+      "lighting": "Spotlights in 3D scene, soft glow on gold text.",
+      "shadows": "Deep, diffused shadows (0px 10px 40px rgba(0,0,0,0.8))."
+    },
+    "layout_strategy": {
+      "type": "Immersive 3D Scroll",
+      "container_width": "max-w-7xl",
+      "spacing": "Relaxed (2x standard padding)",
+      "grid": "Asymmetric Bento for info sections, Fullscreen for Gallery."
+    }
+  },
+  "component_registry": [
+    {
+      "name": "Hero3D",
+      "path": "src/components/custom/Hero3D.js",
+      "description": "Fullscreen 3D container using Spline (Atmospheric).",
+      "instructions": "Use @splinetool/react-spline. Load a public abstract scene (or placeholder). Add 'Scroll to Explore' indicator."
+    },
+    {
+      "name": "GalleryWall",
+      "path": "src/components/custom/GalleryWall.js",
+      "description": "Interactive 3D Wall using React Three Fiber.",
+      "instructions": "Use Canvas from @react-three/fiber. Create a horizontal scroll gallery using ScrollControls from @react-three/drei. Map through artworks and place them as 3D planes (Image texture) with frames. Add hover effects (scale/glow). Clicking opens DetailModal."
+    },
+    {
+      "name": "ArtworkDetailModal",
+      "path": "src/components/custom/ArtworkDetailModal.js",
+      "description": "Fullscreen modal overlay for selected artwork.",
+      "instructions": "Glassmorphism background. Large image on left, details on right. Payment buttons (UPI/WhatsApp). Framer Motion entry."
+    },
+    {
+      "name": "GoldButton",
+      "path": "src/components/custom/GoldButton.js",
+      "description": "Primary CTA with gold gradient and shine effect.",
+      "instructions": "bg-gradient-to-r from-gold-dark to-gold-light. Hover: scale 1.05. Text: Black."
+    }
+  ],
+  "image_urls": {
+    "hero_background": "https://images.unsplash.com/photo-1761437855598-011cf89b2ad4?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "gallery_artworks": [
+      {
+        "url": "https://images.unsplash.com/photo-1771909752761-d26abe4e60ba?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "title": "Ayatul Kursi - Gold Leaf",
+        "price": "₹12,000",
+        "size": "24x36 inches"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1733740615104-0d3d624f7557?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "title": "Surah Al-Ikhlas - Marble",
+        "price": "₹8,500",
+        "size": "18x24 inches"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1728484704808-a26b19641e8a?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "title": "Divine Light",
+        "price": "₹15,000",
+        "size": "30x40 inches"
+      }
+    ],
+    "artist_portrait": "https://images.unsplash.com/photo-1619107187499-adbfd254e9ee?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "textures": {
+      "gold_foil": "https://images.unsplash.com/photo-1773236376162-14b9c09b28f4?crop=entropy&cs=srgb&fm=jpg&q=85"
+    }
+  },
+  "technical_instructions": {
+    "dependencies": {
+      "install": [
+        "@splinetool/react-spline",
+        "@splinetool/runtime",
+        "framer-motion",
+        "@react-three/fiber",
+        "@react-three/drei",
+        "three",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ]
+    },
+    "3d_implementation": {
+      "hero_spline": "Use URL: 'https://prod.spline.design/6Wq1Q7YGyM-iab9i/scene.splinecode' (Generic Abstract) or similar. If unavailable, fallback to a R3F Particle field.",
+      "gallery_r3f": "Implement a horizontal 'useScroll' layout. Paintings are Mesh objects with texture maps. Add 'Environment' (preset: city) for reflections on gold frames."
+    },
+    "routing": "Single Page Application with smooth scroll sections (#gallery, #about, #contact).",
+    "deployment": "Ensure 'three' and 'spline' assets are lazy loaded to prevent blocking main thread."
+  },
+  "universal_guidelines": [
+    "Do not use gradients for dark colors, use solid deep blacks.",
+    "Use glass-morphism with backdrop-blur-xl for overlays.",
+    "All interactive elements must have hover states (scale, glow).",
+    "Typography must be responsive: clamp() for headings.",
+    "Do not use generic 'Inter' font for headings.",
+    "Add 'data-testid' to all interactive elements."
+  ]
+}
