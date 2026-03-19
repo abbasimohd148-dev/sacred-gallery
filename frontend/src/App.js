@@ -1,52 +1,114 @@
-import { useEffect } from "react";
+import { useState, useEffect, Suspense } from 'react';
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+// Components
+import Navigation from './components/custom/Navigation';
+import Hero3D from './components/custom/Hero3D';
+import GallerySection from './components/custom/GallerySection';
+import ArtworkDetailModal from './components/custom/ArtworkDetailModal';
+import AboutSection from './components/custom/AboutSection';
+import WhyChooseSection from './components/custom/WhyChooseSection';
+import TestimonialsSection from './components/custom/TestimonialsSection';
+import ContactSection from './components/custom/ContactSection';
+import WhatsAppFloat from './components/custom/WhatsAppFloat';
+import Footer from './components/custom/Footer';
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
+// Loading Screen
+const LoadingScreen = () => (
+  <div className="loading-overlay" data-testid="loading-screen">
+    <div className="text-center">
+      <div className="loading-spinner mb-4" />
+      <p className="font-cinzel text-[#D4AF37] text-lg">ETHEREAL CALLIGRAPHY </p>
+      <p className="font-manrope text-gray-500 text-sm mt-2">Loading Experience...</p>
     </div>
-  );
-};
+  </div>
+);
 
 function App() {
+  const [isLoading, setIsLoading] = useState(true);
+  const [selectedArtwork, setSelectedArtwork] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  useEffect(() => {
+    // Simulate initial loading
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleSelectArtwork = (artwork) => {
+    setSelectedArtwork(artwork);
+    setIsModalOpen(true);
+    document.body.style.overflow = 'hidden';
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    document.body.style.overflow = 'unset';
+    setTimeout(() => setSelectedArtwork(null), 300);
+  };
+
+  if (isLoading) {
+    return <LoadingScreen />;
+  }
+
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+    <div className="app-container" data-testid="app-container">
+      {/* Navigation */}
+      <Navigation />
+
+      {/* Main Content */}
+      <main>
+        {/* Hero Section with 3D */}
+        <Suspense fallback={<LoadingScreen />}>
+          <Hero3D />
+        </Suspense>
+
+        {/* Section Divider */}
+        <div className="section-divider" />
+
+        {/* Gallery Section */}
+        <GallerySection onSelectArtwork={handleSelectArtwork} />
+
+        {/* Section Divider */}
+        <div className="section-divider" />
+
+        {/* About Section */}
+        <AboutSection />
+
+        {/* Section Divider */}
+        <div className="section-divider" />
+
+        {/* Why Choose Us */}
+        <WhyChooseSection />
+
+        {/* Section Divider */}
+        <div className="section-divider" />
+
+        {/* Testimonials */}
+        <TestimonialsSection />
+
+        {/* Section Divider */}
+        <div className="section-divider" />
+
+        {/* Contact Section */}
+        <ContactSection />
+      </main>
+
+      {/* Footer */}
+      <Footer />
+
+      {/* Floating WhatsApp Button */}
+      <WhatsAppFloat />
+
+      {/* Artwork Detail Modal */}
+      <ArtworkDetailModal
+        artwork={selectedArtwork}
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+      />
     </div>
   );
 }
