@@ -4,7 +4,7 @@ import { MessageCircle, MapPin, Phone, Clock, Instagram, Mail } from 'lucide-rea
 
 const WHATSAPP_NUMBER = "+919381690689";
 const EMAIL = "fkhizra232@gmail.com";
-const INSTAGRAM = "https://instagram.com/Artcreatevalley_";
+const INSTAGRAM = "https://www.instagram.com/artcreatevalley_/";
 
 const ContactSection = () => {
   const sectionRef = useRef(null);

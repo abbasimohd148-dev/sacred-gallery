@@ -218,7 +218,7 @@ const Hero3D = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 1 }}
           >
-            Ethereal Calligraphy
+            ART CREATE VALLEY
           </motion.h1>
 
           {/* Sub-brand */}
@@ -228,7 +228,7 @@ const Hero3D = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 1.2 }}
           >
-            Art Create Valley
+            Ethereal Calligraphy
           </motion.p>
 
           {/* Location */}
