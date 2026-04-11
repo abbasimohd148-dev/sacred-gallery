@@ -1,76 +1,130 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { motion, useInView, useAnimation, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, ShoppingBag, Heart } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ShoppingBag, Heart, MessageCircle, QrCode } from 'lucide-react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { useWishlist } from '../../context/WishlistContext';
+import { QRCodeSVG } from 'qrcode.react';
 
-// Artwork data - keeping exactly as provided
+const UPI_ID = "8977093651-2@ybl";
+
 const artworks = [
   {
     id: 1,
-    title: "Ayatul Kursi - Gold Leaf",
-    meaning: "The Throne Verse - One of the most powerful verses of the Quran, offering protection and blessings to the home.",
-    price: "₹12,000",
-    size: "24x36 inches",
-    images: [
-      "https://images.unsplash.com/photo-1771909752761-d26abe4e60ba?crop=entropy&cs=srgb&fm=jpg&q=85",
-      "https://images.unsplash.com/photo-1564547889147-caa58fd02c0d?crop=entropy&cs=srgb&fm=jpg&q=85"
-    ]
+    title: "Fragmented Reflection of Faith",
+    meaning: "This artwork presents a layered and distorted composition, blending human presence with sacred calligraphy in a fragmented visual style. The overlapping elements and digital-like disruptions create a sense of confusion and introspection, symbolizing the struggle to maintain clarity and faith in a chaotic world. Despite the distortion, glimpses of spiritual text shine through, representing resilience and the enduring connection to belief.",
+    price: "₹5,800",
+    size: "28x24 inches",
+    images: ["/images/art1-main.jpg","/images/art1-1.jpg","/images/art1-2.jpg"]
   },
   {
     id: 2,
-    title: "Surah Al-Ikhlas - Marble",
-    meaning: "The Chapter of Sincerity - Declaring the oneness of Allah, equivalent to reading one-third of the Quran.",
-    price: "₹8,500",
-    size: "18x24 inches",
-    images: [
-      "https://images.unsplash.com/photo-1564547889147-caa58fd02c0d?crop=entropy&cs=srgb&fm=jpg&q=85",
-      "https://images.unsplash.com/photo-1771909752761-d26abe4e60ba?crop=entropy&cs=srgb&fm=jpg&q=85"
-    ]
+    title: "Al-Masjid An-Nabawi",
+    meaning: "This vibrant painting depicts Al-Masjid an-Nabawi in Madinah...",
+    price: "₹5,800",
+    size: "20x23 inches",
+    images: ["/images/art2-main.jpg","/images/art2-1.jpg","/images/art2-2.jpg"]
   },
   {
     id: 3,
-    title: "Divine Light - Allah",
-    meaning: "The name of Allah rendered in stunning gold calligraphy, bringing spiritual light and peace to any space.",
+    title: `Alif (The Whirling Soul – A Journey of Divine Love)`,
+    meaning: `This exquisite diptych (two-panel) painting is a tribute to Sufi spirituality and Quranic wisdom.
+
+Central Theme: The "Sama" or sacred dance of the Dervish.
+
+Scriptural Focus:
+• Surah Al-Fatiha
+• Surah Ad-Duha`,
     price: "₹15,000",
-    size: "30x40 inches",
-    images: [
-      "https://images.unsplash.com/photo-1765750376422-a62c4d136c74?crop=entropy&cs=srgb&fm=jpg&q=85",
-      "https://images.unsplash.com/photo-1759921077483-70c0982ae1d1?crop=entropy&cs=srgb&fm=jpg&q=85"
-    ]
+    size: "32x18 inches",
+    images: ["/images/art3-main.jpg","/images/art3-1.jpg","/images/art3-2.jpg","/images/art3-3.jpg","/images/art3-4.jpg","/images/art3-5.jpg","/images/art3-6.jpg","/images/art3-7.jpg"]
   },
   {
     id: 4,
-    title: "Bismillah - Abstract",
-    meaning: "In the name of Allah - The opening phrase that Muslims recite before any task, seeking divine blessings.",
-    price: "₹9,500",
-    size: "20x30 inches",
-    images: [
-      "https://images.unsplash.com/photo-1759921077483-70c0982ae1d1?crop=entropy&cs=srgb&fm=jpg&q=85",
-      "https://images.unsplash.com/photo-1765750376422-a62c4d136c74?crop=entropy&cs=srgb&fm=jpg&q=85"
-    ]
+    title: "Sacred words of Patiencce",
+    meaning: "This painting features elegant Arabic calligraphy...",
+    price: "₹",
+    size: "22x18 inches",
+    images: ["/images/art4-main.jpg","/images/art4-1.jpg","/images/art4-2.jpg","/images/art4-3.jpg"]
   },
   {
     id: 5,
-    title: "SubhanAllah - Geometric",
-    meaning: "Glory be to Allah - A phrase of praise and glorification, beautifully rendered with Islamic geometric patterns.",
-    price: "₹11,000",
-    size: "24x24 inches",
-    images: [
-      "https://images.unsplash.com/photo-1741086322061-7fd636b0a0c1?crop=entropy&cs=srgb&fm=jpg&q=85",
-      "https://images.unsplash.com/photo-1733740615104-0d3d624f7557?crop=entropy&cs=srgb&fm=jpg&q=85"
-    ]
+    title: "Divine Light in Colors",
+    meaning: "This painting beautifully blends vibrant shades...",
+    price: "₹4,500",
+    size: "18x16 inches",
+    images: ["/images/art5-main.jpg","/images/art5-1.jpg"]
   },
   {
     id: 6,
-    title: "Muhammad (PBUH) - Script",
-    meaning: "The name of Prophet Muhammad (Peace Be Upon Him) in elegant Thuluth calligraphy style.",
-    price: "₹13,500",
-    size: "24x36 inches",
-    images: [
-      "https://images.unsplash.com/photo-1733740615104-0d3d624f7557?crop=entropy&cs=srgb&fm=jpg&q=85",
-      "https://images.unsplash.com/photo-1741086322061-7fd636b0a0c1?crop=entropy&cs=srgb&fm=jpg&q=85"
-    ]
+    title: "Golden Quranic Wall Art",
+    meaning: "This serene painting captures a tranquil lake...",
+    price: "₹4,000",
+    size: "26x29 inches",
+    images: ["/images/art6-main.jpg","/images/art6-1.jpg"]
+  },
+  {
+    id: 7,
+    title: "Kiswa",
+    meaning: "This exquisite artwork showcases intricate Arabic calligraphy...",
+    price: "₹5,000",
+    size: "27.5x15",
+    images: ["/images/art7-main.jpg","/images/art7-1.jpg","/images/art7-2.jpg"]
+  },
+  {
+    id: 8,
+    title: "(Hal Jazaa'ul Ihsaani Illal Ihsaan)",
+    meaning: "This stunning Islamic calligraphy artwork features...",
+    price: "₹2,000",
+    size: "16x12",
+    images: ["/images/art8-main.jpg","/images/art8-1.jpg","/images/art8-2.jpg","/images/art8-3.jpg","/images/art8-4.jpg","/images/art8-5.jpg"]
+  },
+  {
+    id: 9,
+    title: "Hasbunallah Wa Ni'mal Wakeel",
+    meaning: "Hasbunallah Wa Ni'mal Wakeel — Allah is Sufficient...",
+    price: "₹1,500",
+    size: "16x12",
+    images: ["/images/art9-main.jpg","/images/art9-1.jpg","/images/art9-2.jpg","/images/art9-3.jpg"]
+  },
+  {
+    id: 10,
+    title: "The Parting of the Sea",
+    meaning: "A vibrant acrylic landscape painting...",
+    price: "₹2,000",
+    size: "16x12",
+    images: ["/images/art10-main.jpg","/images/art10-1.jpg","/images/art10-2.jpg","/images/art10-3.jpg","/images/art10-4.jpg"]
+  },
+  {
+    id: 11,
+    title: `Al-Rahman (الرحمن) 'The Most Gracious'`,
+    meaning: "This striking Islamic calligraphy painting features...",
+    price: "₹2,000",
+    size: "16x12",
+    images: ["/images/art11-main.jpg","/images/art11-1.jpg","/images/art11-2.jpg","/images/art11-3.jpg","/images/art11-4.jpg"]
+  },
+  {
+    id: 12,
+    title: "Wahy — The Divine Revelation",
+    meaning: "This striking artwork features a textured white angel wing...",
+    price: "₹2,000",
+    size: "16x12",
+    images: ["/images/art12-main.jpg","/images/art12-1.jpg","/images/art12-2.jpg","/images/art12-3.jpg","/images/art12-4.jpg"]
+  },
+  {
+    id: 13,
+    title: "Indeed, Allah is With the Patient Ones",
+    meaning: "A hand-painted artwork depicting the Palestinian flag...",
+    price: "₹2,000",
+    size: "16x12",
+    images: ["/images/art13-main.jpg","/images/art13-1.jpg","/images/art13-2.jpg","/images/art13-3.jpg","/images/art13-4.jpg","/images/art13-5.jpg"]
+  },
+  {
+    id: 14,
+    title: "The Sacred Sanctuary: Journey of Faith",
+    meaning: "This breathtaking painting captures the spiritual essence...",
+    price: "₹20,000",
+    size: "36x34",
+    images: ["/images/art14-main.jpg","/images/art14-1.jpg","/images/art14-2.jpg","/images/art14-3.jpg","/images/art14-4.jpg","/images/art14-5.jpg"]
   }
 ];
 
@@ -296,9 +350,85 @@ const ArtworkCard = ({ artwork, index, onSelect }) => {
               <span>View</span>
             </button>
           </div>
+
+          {/* Buy on WhatsApp Button */}
+          <button
+            className="w-full mt-4 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#25D366] text-white font-manrope text-sm font-medium hover:bg-[#22c55e] transition-all duration-300"
+            onClick={(e) => {
+              e.stopPropagation();
+              const message = encodeURIComponent(`Hello, I'm interested in buying this artwork: ${artwork.title}`);
+              window.open(`https://wa.me/919381690689?text=${message}`, '_blank');
+            }}
+            data-testid={`whatsapp-buy-${artwork.id}`}
+          >
+            <MessageCircle size={16} />
+            <span>Buy on WhatsApp</span>
+          </button>
+
+          {/* Scan & Pay UPI Section */}
+          <UPIPaymentSection artwork={artwork} />
         </div>
       </div>
     </motion.div>
+  );
+};
+
+// UPI Payment Section with QR Code
+const UPIPaymentSection = ({ artwork }) => {
+  const [showQR, setShowQR] = useState(false);
+  
+  // Extract numeric price for UPI
+  const priceAmount = artwork.price.replace(/[₹,]/g, '').trim();
+  const upiLink = `upi://pay?pa=${UPI_ID}&pn=Ethereal%20Calligraphy&am=${priceAmount}&cu=INR&tn=${encodeURIComponent(artwork.title)}`;
+
+  return (
+    <div className="mt-3 p-3 rounded-lg bg-[#1a1a1a] border border-[#2a2a2a]">
+      <div className="flex items-center justify-between mb-2">
+        <p className="font-manrope text-xs text-gray-400">Scan & Pay via UPI</p>
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            setShowQR(!showQR);
+          }}
+          className="flex items-center gap-1 text-[#D4AF37] text-xs font-manrope hover:text-[#F4C430] transition-colors"
+          data-testid={`toggle-qr-${artwork.id}`}
+        >
+          <QrCode size={14} />
+          <span>{showQR ? 'Hide QR' : 'Show QR'}</span>
+        </button>
+      </div>
+      
+      <p className="font-manrope text-sm text-[#D4AF37] font-medium">{UPI_ID}</p>
+      
+      {/* QR Code */}
+      <AnimatePresence>
+        {showQR && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3 }}
+            className="overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mt-3 flex flex-col items-center">
+              <div className="bg-white p-3 rounded-lg shadow-lg shadow-[#D4AF37]/10">
+                <QRCodeSVG
+                  value={upiLink}
+                  size={120}
+                  level="H"
+                  includeMargin={false}
+                  data-testid={`upi-qr-${artwork.id}`}
+                />
+              </div>
+              <p className="mt-2 font-manrope text-xs text-gray-500 text-center">
+                Scan with any UPI app
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 };
 

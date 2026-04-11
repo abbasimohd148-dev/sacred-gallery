@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { MapPin, Heart, Instagram, Mail } from 'lucide-react';
 
 const EMAIL = "fkhizra232@gmail.com";
-const INSTAGRAM = "https://instagram.com/Artcreatevalley_";
+const INSTAGRAM = "https://instagram.com/artcreativevallye_";
 
 const Footer = () => {
   return (

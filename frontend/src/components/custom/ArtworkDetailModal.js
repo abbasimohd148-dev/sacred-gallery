@@ -5,7 +5,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import useEmblaCarousel from 'embla-carousel-react';
 
 const WHATSAPP_NUMBER = "+919381690689";
-const UPI_ID = "8977093651@ibl";
+const UPI_ID = "8977093651-2@ybl";
 
 // Modal Image Carousel
 const ModalImageCarousel = ({ images, title }) => {
