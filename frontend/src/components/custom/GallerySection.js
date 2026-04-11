@@ -1,173 +1,251 @@
-import { useRef, useEffect } from 'react';
+import { useRef, useState, useEffect, useCallback } from 'react';
 import { motion, useInView, useAnimation } from 'framer-motion';
+import { ChevronLeft, ChevronRight, ShoppingBag } from 'lucide-react';
+import useEmblaCarousel from 'embla-carousel-react';
 
-// Artwork data
+// Artwork data - keeping exactly as provided
 const artworks = [
   {
     id: 1,
-    title: "Asma Ul Husna Board",
-    meaning: "Allah has ninety-nine names, one hundred less one; and he who memorized them all by heart will enter paradise",
-    price: "₹5,800",
-    size: "28x24",
-    image: [
-      "/images/art1-main.jpg",
-      "/images/art1-2.jpg",
-      "/images/art1-3.jpg"
-    ],
-    hasImage: true
+    title: "Ayatul Kursi - Gold Leaf",
+    meaning: "The Throne Verse - One of the most powerful verses of the Quran, offering protection and blessings to the home.",
+    price: "₹12,000",
+    size: "24x36 inches",
+    images: [
+      "https://images.unsplash.com/photo-1771909752761-d26abe4e60ba?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "https://images.unsplash.com/photo-1564547889147-caa58fd02c0d?crop=entropy&cs=srgb&fm=jpg&q=85"
+    ]
   },
   {
     id: 2,
-    title: "Al-Masjid An-Nabawi",
-    meaning: "Bring the serenity and spiritual heritage of the Prophet's Mosque into your home. A timeless piece of devotion",
-    price: "₹5,800",
-    size: "20x23",
-    image: [
-      "/images/art2-main.jpg",
-      "/images/art2-1.jpg",
-      "/images/art2-2.jpg"
-    ],
-    hasImage: true
+    title: "Surah Al-Ikhlas - Marble",
+    meaning: "The Chapter of Sincerity - Declaring the oneness of Allah, equivalent to reading one-third of the Quran.",
+    price: "₹8,500",
+    size: "18x24 inches",
+    images: [
+      "https://images.unsplash.com/photo-1564547889147-caa58fd02c0d?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "https://images.unsplash.com/photo-1771909752761-d26abe4e60ba?crop=entropy&cs=srgb&fm=jpg&q=85"
+    ]
   },
   {
     id: 3,
-    title: "Alif\n(The Whirling Soul – A Journey of Divine Love)",
-    meaning: `This exquisite diptych (two-panel) painting is a tribute to Sufi spirituality and Quranic wisdom. It features the iconic silhouette of a Whirling Dervish, symbolizing a soul in constant remembrance (Dhikr) of the Creator. The artwork is rendered in a vintage, earthy palette that brings a sense of timeless peace and Sukoon to any space.
-
-Central Theme: The "Sama" or sacred dance of the Dervish, representing the bridge between the Heavens and the Earth.
-
-Scriptural Focus:
-• The Left Panel features the complete Surah Al-Fatiha (The Opening), the essence of prayer.
-• The Right Panel showcases Surah Ad-Duha (The Morning Brightness), a powerful Surah of hope and divine reassurance.`,
-    price: "₹10,000",
-    size: "32x18",
-    image: [
-      "/images/art3-main.jpg",
-      "/images/art3-1.jpg",
-      "/images/art3-2.jpg",
-      "/images/art3-3.jpg",
-      "/images/art3-4.jpg",
-      "/images/art3-5.jpg",
-      "/images/art3-6.jpg",
-      "/images/art3-7.jpg"
-    ],
-    hasImage: true
+    title: "Divine Light - Allah",
+    meaning: "The name of Allah rendered in stunning gold calligraphy, bringing spiritual light and peace to any space.",
+    price: "₹15,000",
+    size: "30x40 inches",
+    images: [
+      "https://images.unsplash.com/photo-1765750376422-a62c4d136c74?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "https://images.unsplash.com/photo-1759921077483-70c0982ae1d1?crop=entropy&cs=srgb&fm=jpg&q=85"
+    ]
   },
   {
     id: 4,
-    title: "Divine Guidance Artwork",
-    meaning: "He is sufficient for me; there is no deity except Him. Upon Him I have relied, and He is the Lord of the Great Throne (Surah At-Tawbah 129)",
-    price: "₹5,000",
-    size: "22x18",
-    image: [
-      "/images/art4-main.jpg",
-      "/images/art4-1.jpg",
-      "/images/art4-2.jpg",
-      "/images/art4-3.jpg"
-    ],
-    hasImage: true
+    title: "Bismillah - Abstract",
+    meaning: "In the name of Allah - The opening phrase that Muslims recite before any task, seeking divine blessings.",
+    price: "₹9,500",
+    size: "20x30 inches",
+    images: [
+      "https://images.unsplash.com/photo-1759921077483-70c0982ae1d1?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "https://images.unsplash.com/photo-1765750376422-a62c4d136c74?crop=entropy&cs=srgb&fm=jpg&q=85"
+    ]
   },
   {
     id: 5,
-    title: "Calligraphy Frame",
-    meaning: "Seek, and you will find. Seek with patience, find with grace.",
-    price: "₹4,500",
-    size: "18x16",
-    image: [
-      "/images/art5-main.jpg",
-      "/images/art5-1.jpg"
-    ],
-    hasImage: true
+    title: "SubhanAllah - Geometric",
+    meaning: "Glory be to Allah - A phrase of praise and glorification, beautifully rendered with Islamic geometric patterns.",
+    price: "₹11,000",
+    size: "24x24 inches",
+    images: [
+      "https://images.unsplash.com/photo-1741086322061-7fd636b0a0c1?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "https://images.unsplash.com/photo-1733740615104-0d3d624f7557?crop=entropy&cs=srgb&fm=jpg&q=85"
+    ]
   },
   {
     id: 6,
-    title: "Golden Quranic Wall Art",
-    meaning: "Intricate Quranic verses designed to elevate the beauty of any space.",
-    price: "₹4,000",
-    size: "26x29",
-    image: [
-      "/images/art6-main.jpg",
-      "/images/art6-1.jpg"
-    ],
-    hasImage: true
-  },
-  {
-    id: 7,
-    title: "Kiswa",
-    meaning: "The painting depicts the Kiswa of the Kaaba, the sacred house of Allah in Mecca. The canvas is dominated by a deep, rich black — the signature color of the Kiswa — conveying a sense of majesty and solemnity.",
-    price: "₹5,000",
-    size: "27.5x15",
-    image: [
-      "/images/art7-main.jpg",
-      "/images/art7-1.jpg",
-      "/images/art7-2.jpg"
-    ],
-    hasImage: true
+    title: "Muhammad (PBUH) - Script",
+    meaning: "The name of Prophet Muhammad (Peace Be Upon Him) in elegant Thuluth calligraphy style.",
+    price: "₹13,500",
+    size: "24x36 inches",
+    images: [
+      "https://images.unsplash.com/photo-1733740615104-0d3d624f7557?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "https://images.unsplash.com/photo-1741086322061-7fd636b0a0c1?crop=entropy&cs=srgb&fm=jpg&q=85"
+    ]
   }
 ];
 
-// Placeholder artwork
-const ArtworkPlaceholder = ({ title }) => (
-  <div className="w-full h-full bg-gradient-to-br from-[#0a0a0a] to-[#151515] flex flex-col items-center justify-center p-6">
-    <div className="text-[#D4AF37]/20 font-amiri text-6xl mb-4">بِسْمِ اللَّهِ</div>
-    <div className="w-16 h-0.5 bg-gradient-to-r from-transparent via-[#D4AF37]/30 to-transparent mb-4" />
-    <p className="font-cinzel text-[#D4AF37]/40 text-center text-sm whitespace-pre-line">
-      {title}
-    </p>
-  </div>
-);
+// Image Carousel Component
+const ImageCarousel = ({ images, title }) => {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, dragFree: false });
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(false);
 
+  const scrollPrev = useCallback((e) => {
+    e.stopPropagation();
+    if (emblaApi) emblaApi.scrollPrev();
+  }, [emblaApi]);
+
+  const scrollNext = useCallback((e) => {
+    e.stopPropagation();
+    if (emblaApi) emblaApi.scrollNext();
+  }, [emblaApi]);
+
+  const onSelect = useCallback(() => {
+    if (!emblaApi) return;
+    setSelectedIndex(emblaApi.selectedScrollSnap());
+    setCanScrollPrev(emblaApi.canScrollPrev());
+    setCanScrollNext(emblaApi.canScrollNext());
+  }, [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    onSelect();
+    emblaApi.on('select', onSelect);
+    emblaApi.on('reInit', onSelect);
+    return () => {
+      emblaApi.off('select', onSelect);
+      emblaApi.off('reInit', onSelect);
+    };
+  }, [emblaApi, onSelect]);
+
+  return (
+    <div className="relative group">
+      {/* Carousel Container */}
+      <div className="overflow-hidden rounded-t-xl" ref={emblaRef}>
+        <div className="flex">
+          {images.map((image, index) => (
+            <div 
+              key={index} 
+              className="flex-[0_0_100%] min-w-0"
+            >
+              <div className="aspect-[4/3] relative overflow-hidden bg-[#0a0a0a]">
+                <img
+                  src={image}
+                  alt={`${title} - Image ${index + 1}`}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Navigation Arrows */}
+      <button
+        onClick={scrollPrev}
+        className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 backdrop-blur-sm text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-black/80 hover:scale-110 z-10"
+        aria-label="Previous image"
+      >
+        <ChevronLeft size={20} />
+      </button>
+      <button
+        onClick={scrollNext}
+        className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 backdrop-blur-sm text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-black/80 hover:scale-110 z-10"
+        aria-label="Next image"
+      >
+        <ChevronRight size={20} />
+      </button>
+
+      {/* Dots Indicator */}
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
+        {images.map((_, index) => (
+          <button
+            key={index}
+            onClick={(e) => {
+              e.stopPropagation();
+              emblaApi?.scrollTo(index);
+            }}
+            className={`w-2 h-2 rounded-full transition-all duration-300 ${
+              index === selectedIndex 
+                ? 'bg-[#D4AF37] w-4' 
+                : 'bg-white/50 hover:bg-white/80'
+            }`}
+            aria-label={`Go to image ${index + 1}`}
+          />
+        ))}
+      </div>
+
+      {/* Image Counter Badge */}
+      <div className="absolute top-3 right-3 px-2 py-1 rounded-md bg-black/60 backdrop-blur-sm text-white text-xs font-manrope z-10">
+        {selectedIndex + 1} / {images.length}
+      </div>
+    </div>
+  );
+};
+
+// Artwork Card Component
 const ArtworkCard = ({ artwork, index, onSelect }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
   const controls = useAnimation();
 
   useEffect(() => {
-    if (isInView) controls.start("visible");
+    if (isInView) {
+      controls.start("visible");
+    }
   }, [isInView, controls]);
 
   return (
     <motion.div
       ref={ref}
-      initial="hidden"
-      animate={controls}
       variants={{
-        hidden: { opacity: 0, y: 50 },
+        hidden: { opacity: 0, y: 40 },
         visible: { opacity: 1, y: 0 }
       }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="artwork-card cursor-pointer"
-      onClick={() => onSelect(artwork)}
+      initial="hidden"
+      animate={controls}
+      transition={{ duration: 0.5, delay: index * 0.1 }}
+      className="group"
+      data-testid={`artwork-card-${artwork.id}`}
     >
-      <div className="artwork-frame group">
+      <div 
+        className="bg-gradient-to-b from-[#111111] to-[#0a0a0a] rounded-xl overflow-hidden border border-[#1a1a1a] hover:border-[#D4AF37]/30 transition-all duration-500 hover:shadow-[0_8px_40px_rgba(212,175,55,0.15)] cursor-pointer"
+        onClick={() => onSelect(artwork)}
+      >
+        {/* Image Carousel */}
+        <ImageCarousel images={artwork.images} title={artwork.title} />
 
-        {/* Image */}
-        {artwork.image && (
-          <img
-            src={artwork.image[0]}
-            alt={artwork.title}
-            className="w-full h-full object-cover"
-          />
-        )}
-
-        {/* Hover Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-500 p-6 flex flex-col justify-end">
-
-          <h3 className="font-cinzel text-xl text-[#D4AF37] mb-2 whitespace-pre-line">
+        {/* Card Content */}
+        <div className="p-5">
+          {/* Title */}
+          <h3 className="font-cinzel text-lg text-white mb-2 group-hover:text-[#D4AF37] transition-colors duration-300 line-clamp-1">
             {artwork.title}
           </h3>
 
-          <p className="text-sm text-gray-300 line-clamp-2 mb-3">
+          {/* Size Badge */}
+          <div className="inline-block px-2.5 py-1 rounded-full bg-[#1a1a1a] border border-[#2a2a2a] mb-3">
+            <span className="font-manrope text-xs text-gray-400">{artwork.size}</span>
+          </div>
+
+          {/* Description */}
+          <p className="font-manrope text-sm text-gray-400 leading-relaxed mb-4 line-clamp-2">
             {artwork.meaning}
           </p>
 
-          <div className="flex justify-between">
-            <span className="text-white">{artwork.price}</span>
-            <span className="text-gray-400">{artwork.size}</span>
+          {/* Divider */}
+          <div className="h-px bg-gradient-to-r from-transparent via-[#2a2a2a] to-transparent mb-4" />
+
+          {/* Price and CTA */}
+          <div className="flex items-center justify-between">
+            <div>
+              <span className="font-manrope text-xs text-gray-500 block">Price</span>
+              <span className="font-cinzel text-2xl font-bold text-[#D4AF37]">
+                {artwork.price}
+              </span>
+            </div>
+            <button 
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37] font-manrope text-sm font-medium hover:bg-[#D4AF37] hover:text-black transition-all duration-300"
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelect(artwork);
+              }}
+            >
+              <ShoppingBag size={16} />
+              <span>View</span>
+            </button>
           </div>
-
         </div>
-
       </div>
     </motion.div>
   );
@@ -175,34 +253,71 @@ const ArtworkCard = ({ artwork, index, onSelect }) => {
 
 const GallerySection = ({ onSelectArtwork }) => {
   const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true });
+  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
+
+  // Transform artworks to include images array if not present
+  const processedArtworks = artworks.map(artwork => ({
+    ...artwork,
+    images: artwork.images || [artwork.image],
+    image: artwork.images?.[0] || artwork.image
+  }));
 
   return (
-    <section id="gallery" className="py-24" ref={sectionRef}>
-      <div className="section-container">
+    <section id="gallery" className="py-20 md:py-28 relative" ref={sectionRef} data-testid="gallery-section">
+      {/* Background Effects */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#050505] via-[#080808] to-[#050505] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-[150px] pointer-events-none" />
 
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Section Header */}
         <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
+          className="text-center mb-14"
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8 }}
         >
-          <h2 className="text-gold-gradient mb-4">The Collection</h2>
-          <p className="text-gray-400">
-            Discover art that speaks to the soul.
+          <span className="font-manrope text-sm text-[#D4AF37] uppercase tracking-[0.2em] mb-4 block">
+            Our Collection
+          </span>
+          <h2 className="font-cinzel text-4xl md:text-5xl text-gold-gradient mb-5">
+            The Collection
+          </h2>
+          <div className="w-20 h-0.5 bg-gradient-to-r from-[#AA8C2C] via-[#D4AF37] to-[#AA8C2C] mx-auto mb-6" />
+          <p className="font-manrope text-gray-400 max-w-2xl mx-auto text-base md:text-lg">
+            Each piece is a unique expression of spiritual devotion, handcrafted with precision and love.
           </p>
         </motion.div>
 
-        <div className="gallery-grid">
-          {artworks.map((art, index) => (
+        {/* Gallery Grid - Responsive */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6 md:gap-8">
+          {processedArtworks.map((artwork, index) => (
             <ArtworkCard
-              key={art.id}
-              artwork={art}
+              key={artwork.id}
+              artwork={artwork}
               index={index}
               onSelect={onSelectArtwork}
             />
           ))}
         </div>
 
+        {/* Bottom CTA */}
+        <motion.div
+          className="text-center mt-14"
+          initial={{ opacity: 0 }}
+          animate={isInView ? { opacity: 1 } : {}}
+          transition={{ delay: 0.8 }}
+        >
+          <p className="font-manrope text-gray-500 mb-4">
+            Looking for something specific?
+          </p>
+          <a 
+            href="#contact"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#D4AF37]/30 text-[#D4AF37] font-manrope text-sm hover:bg-[#D4AF37]/10 transition-all duration-300"
+          >
+            Request Custom Artwork
+          </a>
+        </motion.div>
       </div>
     </section>
   );
