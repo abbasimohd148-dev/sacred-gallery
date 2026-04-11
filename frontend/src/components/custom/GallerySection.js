@@ -1,7 +1,8 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
-import { motion, useInView, useAnimation } from 'framer-motion';
-import { ChevronLeft, ChevronRight, ShoppingBag } from 'lucide-react';
+import { motion, useInView, useAnimation, AnimatePresence } from 'framer-motion';
+import { ChevronLeft, ChevronRight, ShoppingBag, Heart } from 'lucide-react';
 import useEmblaCarousel from 'embla-carousel-react';
+import { useWishlist } from '../../context/WishlistContext';
 
 // Artwork data - keeping exactly as provided
 const artworks = [
@@ -77,8 +78,6 @@ const artworks = [
 const ImageCarousel = ({ images, title }) => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, dragFree: false });
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [canScrollPrev, setCanScrollPrev] = useState(false);
-  const [canScrollNext, setCanScrollNext] = useState(false);
 
   const scrollPrev = useCallback((e) => {
     e.stopPropagation();
@@ -93,8 +92,6 @@ const ImageCarousel = ({ images, title }) => {
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
     setSelectedIndex(emblaApi.selectedScrollSnap());
-    setCanScrollPrev(emblaApi.canScrollPrev());
-    setCanScrollNext(emblaApi.canScrollNext());
   }, [emblaApi]);
 
   useEffect(() => {
@@ -109,7 +106,7 @@ const ImageCarousel = ({ images, title }) => {
   }, [emblaApi, onSelect]);
 
   return (
-    <div className="relative group">
+    <div className="relative group/carousel">
       {/* Carousel Container */}
       <div className="overflow-hidden rounded-t-xl" ref={emblaRef}>
         <div className="flex">
@@ -134,14 +131,14 @@ const ImageCarousel = ({ images, title }) => {
       {/* Navigation Arrows */}
       <button
         onClick={scrollPrev}
-        className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 backdrop-blur-sm text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-black/80 hover:scale-110 z-10"
+        className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 backdrop-blur-sm text-white flex items-center justify-center opacity-0 group-hover/carousel:opacity-100 transition-all duration-300 hover:bg-black/80 hover:scale-110 z-10"
         aria-label="Previous image"
       >
         <ChevronLeft size={20} />
       </button>
       <button
         onClick={scrollNext}
-        className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 backdrop-blur-sm text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-black/80 hover:scale-110 z-10"
+        className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 backdrop-blur-sm text-white flex items-center justify-center opacity-0 group-hover/carousel:opacity-100 transition-all duration-300 hover:bg-black/80 hover:scale-110 z-10"
         aria-label="Next image"
       >
         <ChevronRight size={20} />
@@ -174,6 +171,57 @@ const ImageCarousel = ({ images, title }) => {
   );
 };
 
+// Wishlist Button Component
+const WishlistButton = ({ artwork }) => {
+  const { isInWishlist, toggleWishlist } = useWishlist();
+  const [showFeedback, setShowFeedback] = useState(false);
+  const [feedbackText, setFeedbackText] = useState('');
+  const isWishlisted = isInWishlist(artwork.id);
+
+  const handleClick = (e) => {
+    e.stopPropagation();
+    const added = toggleWishlist(artwork);
+    setFeedbackText(added ? 'Added to Wishlist!' : 'Removed from Wishlist');
+    setShowFeedback(true);
+    setTimeout(() => setShowFeedback(false), 2000);
+  };
+
+  return (
+    <div className="relative">
+      <motion.button
+        onClick={handleClick}
+        className={`absolute top-3 left-3 w-10 h-10 rounded-full backdrop-blur-sm flex items-center justify-center z-20 transition-all duration-300 ${
+          isWishlisted 
+            ? 'bg-[#D4AF37] text-black shadow-lg shadow-[#D4AF37]/30' 
+            : 'bg-black/60 text-white hover:bg-black/80'
+        }`}
+        whileTap={{ scale: 0.9 }}
+        data-testid={`wishlist-btn-${artwork.id}`}
+        aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+      >
+        <Heart 
+          size={18} 
+          className={isWishlisted ? 'fill-current' : ''} 
+        />
+      </motion.button>
+
+      {/* Feedback Toast */}
+      <AnimatePresence>
+        {showFeedback && (
+          <motion.div
+            initial={{ opacity: 0, y: 10, x: '-50%' }}
+            animate={{ opacity: 1, y: 0, x: '-50%' }}
+            exit={{ opacity: 0, y: -10, x: '-50%' }}
+            className="absolute top-14 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-lg bg-black/90 backdrop-blur-sm text-white text-xs font-manrope whitespace-nowrap z-30"
+          >
+            {feedbackText}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
 // Artwork Card Component
 const ArtworkCard = ({ artwork, index, onSelect }) => {
   const ref = useRef(null);
@@ -200,9 +248,12 @@ const ArtworkCard = ({ artwork, index, onSelect }) => {
       data-testid={`artwork-card-${artwork.id}`}
     >
       <div 
-        className="bg-gradient-to-b from-[#111111] to-[#0a0a0a] rounded-xl overflow-hidden border border-[#1a1a1a] hover:border-[#D4AF37]/30 transition-all duration-500 hover:shadow-[0_8px_40px_rgba(212,175,55,0.15)] cursor-pointer"
+        className="bg-gradient-to-b from-[#111111] to-[#0a0a0a] rounded-xl overflow-hidden border border-[#1a1a1a] hover:border-[#D4AF37]/30 transition-all duration-500 hover:shadow-[0_8px_40px_rgba(212,175,55,0.15)] cursor-pointer relative"
         onClick={() => onSelect(artwork)}
       >
+        {/* Wishlist Button */}
+        <WishlistButton artwork={artwork} />
+
         {/* Image Carousel */}
         <ImageCarousel images={artwork.images} title={artwork.title} />
 
