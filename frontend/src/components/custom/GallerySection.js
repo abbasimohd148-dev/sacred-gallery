@@ -19,7 +19,7 @@ const artworks = [
   {
     id: 2,
     title: "Al-Masjid An-Nabawi",
-    meaning: "This vibrant painting depicts Al-Masjid an-Nabawi in Madinah...",
+    meaning: "This vibrant painting depicts Al-Masjid an-Nabawi in Madinah, Saudi Arabia, one of Islam's holiest sites. The artwork captures the mosque's iconic green dome, towering minarets crowned with golden crescents, grand arched colonnades, and ornate pillars under a serene blue sky adorned with white clouds. Painted in warm, luminous tones, it radiates spiritual devotion and architectural grandeur, beautifully displayed in an elegant gold-trimmed frame.",
     price: "₹5,800",
     size: "20x23 inches",
     images: ["/images/art2-main.jpg","/images/art2-1.jpg","/images/art2-2.jpg"]
@@ -34,22 +34,22 @@ Central Theme: The "Sama" or sacred dance of the Dervish.
 Scriptural Focus:
 • Surah Al-Fatiha
 • Surah Ad-Duha`,
-    price: "₹15,000",
+    price: "₹10,000",
     size: "32x18 inches",
     images: ["/images/art3-main.jpg","/images/art3-1.jpg","/images/art3-2.jpg","/images/art3-3.jpg","/images/art3-4.jpg","/images/art3-5.jpg","/images/art3-6.jpg","/images/art3-7.jpg"]
   },
   {
     id: 4,
     title: "Sacred words of Patiencce",
-    meaning: "This painting features elegant Arabic calligraphy...",
-    price: "₹",
+    meaning: "This painting features elegant Arabic calligraphy set against a warm, golden background, symbolizing peace, faith, and spiritual strength. The word “Allah” stands prominently, while the flowing script below reflects a meaningful message of patience and trust in divine wisdom. The soft textures and earthy tones create a calm and reflective mood, inviting viewers to connect deeply with the essence of devotion and inner tranquility.",
+    price: "₹5,000",
     size: "22x18 inches",
     images: ["/images/art4-main.jpg","/images/art4-1.jpg","/images/art4-2.jpg","/images/art4-3.jpg"]
   },
   {
     id: 5,
     title: "Divine Light in Colors",
-    meaning: "This painting beautifully blends vibrant shades...",
+    meaning: "This painting beautifully blends vibrant shades of blue, green, pink, and gold to create a spiritual atmosphere. At its center, elegant calligraphy rises like a flame, symbolizing divine presence and inner peace. The textured background adds depth and emotion, while the contrast of dark and bright tones reflects the balance between struggle and enlightenment, making it a captivating expression of faith and artistic creativity.",
     price: "₹4,500",
     size: "18x16 inches",
     images: ["/images/art5-main.jpg","/images/art5-1.jpg"]
@@ -57,7 +57,7 @@ Scriptural Focus:
   {
     id: 6,
     title: "Golden Quranic Wall Art",
-    meaning: "This serene painting captures a tranquil lake...",
+    meaning: "This serene painting captures a tranquil lake embraced by towering snow-capped mountains beneath a dreamy, star-speckled sky. Lush evergreen trees frame the scene, adding depth and calmness. Gentle reflections ripple across the water, enhancing the peaceful mood. Arabic calligraphy and its translation evoke divine love, mercy, and guidance, blending spirituality with nature’s beauty, creating a harmonious expression of faith, reflection, and inner peace.",
     price: "₹4,000",
     size: "26x29 inches",
     images: ["/images/art6-main.jpg","/images/art6-1.jpg"]
@@ -65,7 +65,7 @@ Scriptural Focus:
   {
     id: 7,
     title: "Kiswa",
-    meaning: "This exquisite artwork showcases intricate Arabic calligraphy...",
+    meaning: "This exquisite artwork showcases intricate Arabic calligraphy arranged in a symmetrical, ornate design, framed with elegant golden detailing. The deep black background enhances the brilliance of the gold and white inscriptions, reflecting spiritual depth and reverence. Each section is carefully structured, conveying divine words and blessings. The composition blends tradition and artistry, creating a timeless piece that inspires peace, devotion, and a deep connection to faith and sacred expression.",
     price: "₹5,000",
     size: "27.5x15",
     images: ["/images/art7-main.jpg","/images/art7-1.jpg","/images/art7-2.jpg"]
@@ -73,15 +73,15 @@ Scriptural Focus:
   {
     id: 8,
     title: "(Hal Jazaa'ul Ihsaani Illal Ihsaan)",
-    meaning: "This stunning Islamic calligraphy artwork features...",
+    meaning: "This stunning Islamic calligraphy artwork features the Quranic verse, Is the reward for good anything but good? (Surah Ar-Rahman 55:60), rendered in bold Thuluth script on a warm ivory background. Framed by rich crimson and gold resin borders, this masterpiece beautifully blends classical Islamic tradition with contemporary mixed-media art, making it a spiritually meaningful and visually captivating decorative piece.",
     price: "₹2,000",
     size: "16x12",
-    images: ["/images/art8-main.jpg","/images/art8-1.jpg","/images/art8-2.jpg","/images/art8-3.jpg","/images/art8-4.jpg","/images/art8-5.jpg"]
+    images: ["/images/art8-main.jpg","/images/art8-1.jpg","/images/art8-2.jpg","/images/art8-3.jpg","/images/art8-4.jpg"]
   },
   {
     id: 9,
     title: "Hasbunallah Wa Ni'mal Wakeel",
-    meaning: "Hasbunallah Wa Ni'mal Wakeel — Allah is Sufficient...",
+    meaning: "Hasbunallah Wa Ni'mal Wakeel — Allah is Sufficient for us, and He is the Best Disposer of affairs. (Surah Aal-E-Imran 3:173)A stunning hand-painted Islamic calligraphy artwork featuring bold black Arabic script on a rich emerald green background with gold accents, elegantly framed in an ornate gold frame. A perfect spiritual centerpiece for your home or office.",
     price: "₹1,500",
     size: "16x12",
     images: ["/images/art9-main.jpg","/images/art9-1.jpg","/images/art9-2.jpg","/images/art9-3.jpg"]
@@ -89,7 +89,7 @@ Scriptural Focus:
   {
     id: 10,
     title: "The Parting of the Sea",
-    meaning: "A vibrant acrylic landscape painting...",
+    meaning: "A vibrant acrylic landscape painting inspired by a Quranic verse (Surah Al-Baqarah 2:50), depicting snow-capped mountains, dark pine trees, and a flowing blue river. Arabic calligraphy and its English translation — referencing the miracle of the parting of the sea for the Children of Israel — elegantly adorn the blue sky above. The warm golden-brown earth tones beautifully contrast with the vivid greens and blues, creating a spiritually serene and breathtaking scene.",
     price: "₹2,000",
     size: "16x12",
     images: ["/images/art10-main.jpg","/images/art10-1.jpg","/images/art10-2.jpg","/images/art10-3.jpg","/images/art10-4.jpg"]
@@ -97,7 +97,7 @@ Scriptural Focus:
   {
     id: 11,
     title: `Al-Rahman (الرحمن) 'The Most Gracious'`,
-    meaning: "This striking Islamic calligraphy painting features...",
+    meaning: "This striking Islamic calligraphy painting features the divine name Al-Rahman — one of Allah's 99 names, meaning 'The Most Gracious'— rendered in flowing white script against a vibrant abstract background. Bold strokes of crimson, orange, yellow, and green burst with energy beneath a deep navy canvas, symbolizing divine mercy illuminating the universe. Framed in ornate gold, it beautifully merges spiritual devotion with contemporary abstract expressionism.",
     price: "₹2,000",
     size: "16x12",
     images: ["/images/art11-main.jpg","/images/art11-1.jpg","/images/art11-2.jpg","/images/art11-3.jpg","/images/art11-4.jpg"]
@@ -105,7 +105,7 @@ Scriptural Focus:
   {
     id: 12,
     title: "Wahy — The Divine Revelation",
-    meaning: "This striking artwork features a textured white angel wing...",
+    meaning: "This striking artwork features a textured white angel wing rendered in thick impasto technique against a deep navy background, framed in ornate gold. The upper left bears a Quranic verse from Surah An-Najm (53:10) — 'He revealed to His servant what He revealed' — accompanied by an Urdu couplet reflecting divine wisdom beyond human reach. A powerful fusion of sacred calligraphy and contemporary art.",
     price: "₹2,000",
     size: "16x12",
     images: ["/images/art12-main.jpg","/images/art12-1.jpg","/images/art12-2.jpg","/images/art12-3.jpg","/images/art12-4.jpg"]
@@ -113,7 +113,7 @@ Scriptural Focus:
   {
     id: 13,
     title: "Indeed, Allah is With the Patient Ones",
-    meaning: "A hand-painted artwork depicting the Palestinian flag...",
+    meaning: "A hand-painted artwork depicting the Palestinian flag in bold strokes of black, white, red, and green, with a landscape silhouette along the top. Centered on the white band is a Quranic verse in elegant Arabic calligraphy, followed by its Urdu translation. The piece is a heartfelt tribute to Palestinian resilience, faith, and steadfastness, elegantly framed in gold and maroon.",
     price: "₹2,000",
     size: "16x12",
     images: ["/images/art13-main.jpg","/images/art13-1.jpg","/images/art13-2.jpg","/images/art13-3.jpg","/images/art13-4.jpg","/images/art13-5.jpg"]
@@ -121,10 +121,10 @@ Scriptural Focus:
   {
     id: 14,
     title: "The Sacred Sanctuary: Journey of Faith",
-    meaning: "This breathtaking painting captures the spiritual essence...",
+    meaning: "This breathtaking painting captures the spiritual essence of the Masjid al-Haram and the Kaaba under a celestial, vibrant sky. The artist masterfully blends architectural precision with an ethereal backdrop of jagged mountains and warm, glowing clouds. Tiny white figures symbolize pilgrims, creating a sense of movement and devotion. The rich textures and bold use of color evoke a profound feeling of peace, making this artwork a beautiful tribute to faith.",
     price: "₹20,000",
     size: "36x34",
-    images: ["/images/art14-main.jpg","/images/art14-1.jpg","/images/art14-2.jpg","/images/art14-3.jpg","/images/art14-4.jpg","/images/art14-5.jpg"]
+    images: ["/images/art14-main.jpg","/images/art14-1.jpg","/images/art14-2.jpg","/images/art14-3.jpg","/images/art14-4.jpg"]
   }
 ];
 

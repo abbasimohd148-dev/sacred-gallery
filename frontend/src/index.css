@@ -295,3 +295,13 @@ body::before {
     display: contents !important;
   }
 }
+iframe {
+  display: none !important;
+}
+
+div[style*="position: fixed"] {
+  display: none !important;
+}
+#emergent-badge {
+  display: none !important;
+}
